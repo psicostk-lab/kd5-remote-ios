@@ -1,0 +1,58 @@
+name: KD5Remote
+options:
+  bundleIdPrefix: br.kd5remote
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  KD5Remote:
+    type: application
+    platform: iOS
+    sources:
+      - KD5Remote
+    info:
+      path: KD5Remote/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.kd5remote.app
+        PRODUCT_NAME: KD5Remote
+        INFOPLIST_FILE: KD5Remote/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_TESTABILITY: YES
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+  KD5RemoteTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - KD5RemoteTests
+    dependencies:
+      - target: KD5Remote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.kd5remote.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+schemes:
+  KD5Remote:
+    build:
+      targets:
+        KD5Remote: all
+        KD5RemoteTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - KD5RemoteTests
+    archive:
+      config: Release
